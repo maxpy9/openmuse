@@ -1,0 +1,14 @@
+{
+  "name": "openmuse",
+  "version": "0.1.0",
+  "description": "Agente personale open-source con squadre di agenti che collaborano",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  }
+}
