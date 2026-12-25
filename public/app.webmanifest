@@ -1,1 +1,1 @@
-{"name":"OpenMuse","short_name":"OpenMuse","start_url":"/","display":"standalone","background_color":"#f2f5f4","theme_color":"#0b5f5a","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{"name":"OpenMuse","short_name":"OpenMuse","start_url":"/","display":"standalone","background_color":"#f2f5f4","theme_color":"#0b5f5a","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"}]}

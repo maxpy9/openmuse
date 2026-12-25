@@ -31,12 +31,24 @@ docker run -d -p 3000:3000 -v openmuse:/data \
   -e FREEAI_API_KEY=... -e OPENMUSE_PASSWORD=... openmuse
 ```
 
-Fuori dalla rete di casa mettilo dietro HTTPS. Le altre impostazioni sono in `.env.example`.
+Oppure gratis su Cloudflare Workers, senza un server tuo e già con HTTPS:
+
+```sh
+npx wrangler deploy
+npx wrangler secret put OPENMUSE_PASSWORD   # lunga e casuale
+npx wrangler secret put FREEAI_API_KEY
+```
+
+Senza i due segreti il Worker non risponde. I dati stanno in un Durable Object del tuo account.
+
+Per averlo come app su iPhone: apri l'indirizzo in Safari, poi Condividi > Aggiungi alla schermata Home.
+
+Con Docker, fuori dalla rete di casa, mettilo dietro HTTPS. Le altre impostazioni sono in `.env.example`.
 
 ## Limiti da conoscere
 
 - È pensato per una persona: la password dà accesso a tutto.
-- Agenti, chat e file sono salvati in chiaro nella cartella dei dati. I messaggi vengono inviati a FreeAI e ai modelli che usa.
+- Agenti, chat e file sono salvati senza cifratura propria nella cartella dei dati o nel Durable Object. I messaggi vengono inviati a FreeAI e ai modelli che usa.
 - Una pagina web ostile può provare a manipolare un agente. Dai a ogni agente solo gli strumenti che gli servono e leggi bene ciò che approvi.
 - Gli agenti scrivono codice ma non lo eseguono.
 - La ricerca usa motori pubblici che possono limitare le richieste. Per un uso intenso imposta `SEARXNG_URL`.
@@ -53,7 +65,9 @@ Fuori dalla rete di casa mettilo dietro HTTPS. Le altre impostazioni sono in `.e
 | `lib/llm.js` | Client FreeAI |
 | `lib/tools.js`, `lib/net.js` | Strumenti e protezioni di rete |
 | `lib/store.js` | Salvataggio dei dati |
-| `server.js`, `public/` | API e interfaccia |
+| `lib/app.js`, `public/` | API e interfaccia |
+| `server.js`, `lib/disk.js` | Avvio con Node e dati su disco |
+| `worker.js`, `wrangler.jsonc` | Avvio e dati su Cloudflare |
 
 Per aggiungere uno strumento basta una voce in `TOOLS` (`lib/tools.js`); con `approval: true` chiederà il permesso.
 

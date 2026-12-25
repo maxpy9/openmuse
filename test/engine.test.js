@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Store } from '../lib/store.js';
+import { DiskStorage } from '../lib/disk.js';
 import { parseDraft } from '../lib/engine.js';
 import { setup, call, until } from './helpers.js';
 
@@ -121,7 +122,7 @@ test('dopo un riavvio il lavoro a metà risulta interrotto', async (t) => {
   const chat = await app.run(agent('regia'), 'x');
   Object.assign(chat.messages.at(-1), { status: 'running' });
   app.store.saveChat(chat);
-  const again = new Store(app.dir).chat(chat.id).messages.at(-1);
+  const again = new Store(new DiskStorage(app.dir)).chat(chat.id).messages.at(-1);
   assert.equal(again.status, 'error');
 });
 

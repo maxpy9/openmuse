@@ -217,6 +217,10 @@ function openChat(id) {
   // Il browser si ricollega da solo se la rete cade; chiude solo se il server rifiuta.
   mine.onerror = () => { if (mine === source && mine.readyState === EventSource.CLOSED && first) { toast('Conversazione non trovata.'); go('new'); } };
 }
+// iOS può chiudere la connessione quando l'app va in secondo piano.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && S.view === 'chat' && S.chat && source?.readyState === EventSource.CLOSED) openChat(S.chat.id);
+});
 function renderComposer() {
   const box = $('.composer');
   box.hidden = !['new', 'chat'].includes(S.view);

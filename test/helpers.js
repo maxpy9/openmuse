@@ -4,7 +4,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { Store } from '../lib/store.js';
 import { LLM } from '../lib/llm.js';
-import { createApp } from '../server.js';
+import { DiskStorage } from '../lib/disk.js';
+import { createApp } from '../lib/app.js';
+import { request } from '../lib/net.js';
+import { listener } from '../server.js';
 
 export const call = (name, args) => ({ name, arguments: typeof args === 'string' ? args : JSON.stringify(args) });
 const listen = (server) => new Promise((r) => server.listen(0, '127.0.0.1', () => r(server.address().port)));
@@ -32,8 +35,10 @@ export async function setup(t, reply, { password, dir = fs.mkdtempSync(path.join
     res.end('data: [DONE]\n\n');
   });
   const llm = new LLM({ baseUrl: `http://127.0.0.1:${await listen(fake)}`, apiKey: 'x', retryMs: 1 });
-  const store = new Store(dir);
-  const { server, engine } = createApp({ store, llm, defaultModel: 'base', password });
+  const store = new Store(new DiskStorage(dir));
+  const app = createApp({ store, llm, defaultModel: 'base', request, password });
+  const { engine } = app;
+  const server = listener(app);
   const base = `http://127.0.0.1:${await listen(server)}`;
   t.after(() => { for (const s of [server, fake]) { s.closeAllConnections(); s.close(); } fs.rmSync(dir, { recursive: true, force: true }); });
   const api = async (method, url, body, headers = {}) => {

@@ -3,3 +3,6 @@ data/
 .env
 .env.*
 !.env.example
+.wrangler/
+.dev.vars*
+assets.gen.js

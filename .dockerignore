@@ -4,3 +4,6 @@ data/
 .env.*
 !.env.example
 .git
+.wrangler/
+.dev.vars*
+assets.gen.js

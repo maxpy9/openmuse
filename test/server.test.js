@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { isPrivate, request, htmlToText } from '../lib/net.js';
+import { isPrivate, request } from '../lib/net.js';
+import { htmlToText } from '../lib/text.js';
 import { parseDuckDuckGo } from '../lib/tools.js';
 import { markdown } from '../public/markdown.js';
 import { setup } from './helpers.js';
