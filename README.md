@@ -51,7 +51,7 @@ Con Docker, fuori dalla rete di casa, mettilo dietro HTTPS. Le altre impostazion
 - Agenti, chat e file sono salvati senza cifratura propria nella cartella dei dati o nel Durable Object. I messaggi vengono inviati a FreeAI e ai modelli che usa.
 - Una pagina web ostile può provare a manipolare un agente. Dai a ogni agente solo gli strumenti che gli servono e leggi bene ciò che approvi.
 - Gli agenti scrivono codice ma non lo eseguono.
-- La ricerca usa motori pubblici che possono limitare le richieste. Per un uso intenso imposta `SEARXNG_URL`.
+- Senza configurazione la ricerca usa solo Wikipedia. Per tutto il web imposta `TAVILY_API_KEY` o `SEARXNG_URL`. Leggere una pagina di cui dai l'indirizzo funziona comunque.
 - Un lavoro in corso si interrompe se il server si riavvia.
 - Non si collega ancora a email, calendario o WhatsApp.
 

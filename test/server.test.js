@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { isPrivate, request } from '../lib/net.js';
 import { htmlToText } from '../lib/text.js';
-import { parseDuckDuckGo } from '../lib/tools.js';
+import { TOOLS } from '../lib/tools.js';
 import { markdown } from '../public/markdown.js';
 import { setup } from './helpers.js';
 
@@ -82,6 +82,11 @@ test('markdown: niente HTML o link pericolosi', () => {
 
 test('lettura delle pagine e dei risultati di ricerca', () => {
   assert.equal(htmlToText('<title>T &amp; U</title><script>x</script><p>Perch&#233;</p><p>due</p>'), 'T & U\n\nPerché\ndue');
-  const [r] = parseDuckDuckGo('<a class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fe.com%2Fp&amp;rut=1">Ti<b>to</b>lo</a><a class="result__snippet" href="x">Testo</a>');
-  assert.deepEqual(r, { title: 'Titolo', url: 'https://e.com/p', text: 'Testo' });
+});
+
+test('la ricerca passa all’inglese e dichiara che la fonte è solo Wikipedia', async () => {
+  const fake = async (url) => ({ status: 200, text: JSON.stringify({ query: { search: url.includes('//en.') ? [{ title: 'Coffee cup', snippet: '<b>Hot</b> &amp; good' }] : [] } }) });
+  const out = await TOOLS.web_search.run({ query: 'x' }, { request: fake });
+  assert.match(out, /Wikipedia \(la ricerca su tutto il web non è configurata/);
+  assert.match(out, /https:\/\/en\.wikipedia\.org\/wiki\/Coffee_cup\nHot & good/);
 });
